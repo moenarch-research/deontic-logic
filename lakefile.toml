@@ -1,0 +1,26 @@
+name = "DeonticLogic"
+version = "0.1.0"
+description = "Monadic and dyadic deontic logic and STIT semantics of agency"
+keywords = ["logic", "deontic logic", "STIT"]
+homepage = "https://github.com/moenarch-research/deontic-logic"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["DeonticLogic"]
+testDriver = "DeonticLogicTest"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "ModalLogic"
+git = "https://github.com/moenarch-research/modal-logic"
+rev = "v0.1.0"
+
+[[lean_lib]]
+name = "DeonticLogic"
+
+[[lean_lib]]
+name = "DeonticLogicTest"
+globs = ["DeonticLogicTest.+"]
