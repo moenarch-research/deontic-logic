@@ -61,6 +61,8 @@ def standard : Ideality World := .ofRank rank
 /-- At the actual world Jones tells his neighbours that he is coming and does not go. -/
 def actual : World := (false, true)
 
+/-- In the standard of the example, `A` is obligatory in the context `C` if and only if all worlds
+of least rank in `C` belong to `A`. -/
 theorem ought_iff {w : World} {C A : Set World} :
     standard.Ought w C A ↔ ∀ v, v ∈ C → (∀ u ∈ C, rank v ≤ rank u) → v ∈ A :=
   ⟨fun h _ hv hle => h (Ideality.mem_select_ofRank.mpr ⟨hv, hle⟩),
