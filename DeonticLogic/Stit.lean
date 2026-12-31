@@ -82,12 +82,16 @@ theorem cstit_congr (hk : (F.choice m a).r h k) : Cstit a h P ↔ Cstit a k P :=
   ⟨fun hP j hj => hP j ((F.choice m a).trans hk hj),
     fun hP j hj => hP j ((F.choice m a).trans ((F.choice m a).symm hk) hj)⟩
 
+/-- An agent sees to a conjunction, in the sense of Chellas, if and only if the agent sees to both
+parts. -/
 theorem cstit_and_iff : Cstit a h (fun k => P k ∧ Q k) ↔ Cstit a h P ∧ Cstit a h Q :=
   ⟨fun hP => ⟨fun k hk => (hP k hk).1, fun k hk => (hP k hk).2⟩,
     fun hP k hk => ⟨hP.1 k hk, hP.2 k hk⟩⟩
 
+/-- In the sense of Chellas every agent sees to what is settled. -/
 theorem Settled.cstit (hP : Settled P) : Cstit a h P := fun k _ => hP k
 
+/-- No agent deliberatively sees to what is settled. -/
 theorem Settled.not_dstit (hP : Settled P) : ¬ Dstit a h P := fun hd => hd.2 hP
 
 /-- Independent agents cannot see to it that opposite things hold. -/

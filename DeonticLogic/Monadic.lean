@@ -40,9 +40,11 @@ def Can (available : Frame World) (w : World) (P : World → Prop) : Prop :=
 
 variable {ideal available : Frame World} {w : World} {P Q : World → Prop}
 
+/-- What follows from something obligatory is obligatory. Ross’s paradox is an instance. -/
 theorem Ought.mono (h : Ought ideal w P) (hPQ : ∀ v, P v → Q v) : Ought ideal w Q :=
   Frame.Box.mono h hPQ
 
+/-- A conjunction is obligatory if and only if both parts are. -/
 theorem ought_and_iff :
     Ought ideal w (fun v => P v ∧ Q v) ↔ Ought ideal w P ∧ Ought ideal w Q :=
   Frame.box_and_iff

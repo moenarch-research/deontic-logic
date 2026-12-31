@@ -57,7 +57,7 @@ def Ought : Prop := Would I.select w C A
 /-- Conditional permission `P(A | C)`, the dual of obligation. -/
 def Permitted : Prop := ¬ I.Ought w C Aᶜ
 
-/-- The obligation survives every strengthening of the context that is consistent with it. -/
+/-- The obligation survives every strengthening of the context `C` to a nonempty `C ∩ D`. -/
 def Exceptionless : Prop :=
   ∀ D : Set World, (C ∩ D).Nonempty → I.Ought w (C ∩ D) A
 
@@ -74,9 +74,11 @@ variable {I w C A B D}
 
 /-! ### General laws -/
 
+/-- In a given context a conjunction is obligatory if and only if both parts are. -/
 theorem ought_inter_iff : I.Ought w C (A ∩ B) ↔ I.Ought w C A ∧ I.Ought w C B :=
   would_inter_iff
 
+/-- What follows from something obligatory in a context is obligatory in that context. -/
 theorem Ought.mono (h : I.Ought w C A) (hAB : A ⊆ B) : I.Ought w C B :=
   Would.mono h hAB
 
@@ -85,6 +87,8 @@ theorem Ought.not_ought_compl (h : I.Ought w C A) (hC : HasSelection I.select w 
     ¬ I.Ought w C Aᶜ :=
   Would.not_would_compl h hC
 
+/-- `A` is permitted in a context if and only if some most ideal world of the context belongs to
+`A`. -/
 theorem permitted_iff : I.Permitted w C A ↔ ∃ v ∈ I.select w C, v ∈ A := by
   constructor
   · intro h
@@ -106,6 +110,7 @@ theorem ought_implies_can_iff {available : Frame World} :
   ⟨fun h => let ⟨v, hv, hs⟩ := h (I.select w C) fun _ hv => hv; ⟨v, hs, hv⟩,
     fun ⟨v, hs, hv⟩ _ hA => ⟨v, hv, hA hs⟩⟩
 
+/-- An exceptionless obligation is an obligation, if the context is not empty. -/
 theorem Exceptionless.ought (h : I.Exceptionless w C A) (hC : C.Nonempty) : I.Ought w C A := by
   simpa using h Set.univ (by simpa using hC)
 
@@ -121,14 +126,18 @@ theorem Coherent.ought_inter (hI : I.Coherent) (hA : I.Ought w C A) (hD : I.Perm
 def ofRank [Preorder Rank] (rank : World → Rank) : Ideality World :=
   ⟨leastSelection fun _ => rank⟩
 
+/-- The most ideal worlds of a ranking are the worlds of the context whose rank is at most that of
+every world of the context. -/
 theorem mem_select_ofRank [Preorder Rank] {rank : World → Rank} {v : World} :
     v ∈ (ofRank rank).select w C ↔ v ∈ C ∧ ∀ u ∈ C, rank v ≤ rank u :=
   ⟨fun h => ⟨h.1, fun u hu => h.2.2 ⟨u, hu, rfl⟩⟩,
     fun h => ⟨h.1, ⟨v, h.1, rfl⟩, by rintro _ ⟨u, hu, rfl⟩; exact h.2 u hu⟩⟩
 
+/-- The most ideal worlds of a ranking belong to the context. -/
 theorem success_ofRank [Preorder Rank] (rank : World → Rank) : Success (ofRank rank).select :=
   success_leastSelection _
 
+/-- Every standard that is given by a ranking is coherent. -/
 theorem coherent_ofRank [Preorder Rank] (rank : World → Rank) : (ofRank rank).Coherent := by
   rintro w C D ⟨d, hd, hdD⟩ v hv
   rw [mem_select_ofRank] at hd hv ⊢
@@ -162,6 +171,7 @@ theorem ofFrame_ought_iff :
     (ofFrame ideal).Ought w C A ↔ DeonticLogic.Ought ideal w fun v => v ∈ C → v ∈ A :=
   would_accessibleSelection_iff
 
+/-- For the reduction, obligation in the trivial context is monadic obligation. -/
 theorem ofFrame_ought_univ_iff :
     (ofFrame ideal).Ought w Set.univ A ↔ DeonticLogic.Ought ideal w (· ∈ A) := by
   rw [ofFrame_ought_iff]
