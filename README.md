@@ -4,6 +4,8 @@
 
 Deontic logic and the logic of agency in Lean 4, on top of [modal-logic](https://github.com/moenarch-research/modal-logic).
 
+**[Tour with examples](https://moenarch-research.github.io/deontic-logic/)** · [all definitions and theorems](https://moenarch-research.github.io/deontic-logic/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -29,6 +31,14 @@ Then `import DeonticLogic`, or a single module. Version 0.1.0 is built with Lean
 ## Scope
 
 The library is semantic and has no proof calculus. The STIT part covers the choices at a single moment; the order of moments enters only as a separate condition.
+
+## Related work
+
+* [formal-papers-2024](https://github.com/google-deepmind/formal-papers-2024) contains *LEGO-like Small-Model Constructions for Åqvist’s Logics* (arXiv 2404.18205): formulas and preference models for four logics of conditional obligation, small countermodels, and coNP-completeness.
+* [bjoernkjoshanssen/deontic](https://github.com/bjoernkjoshanssen/deontic) studies the axioms of Carmo and Jones for conditional obligation, and which models of contrary-to-duty obligations they allow.
+* [chapmanbe/gamen-lean](https://github.com/chapmanbe/gamen-lean) has programs for STIT and deontic STIT logics, which evaluate formulas in given models, for use in clinical guidelines.
+
+This library treats obligation as a condition on sets of worlds, without a formal language. It has the exact condition under which ought implies can and a sufficient one for strengthening a context, and it proves laws of the STIT operators for arbitrary frames.
 
 ## Checks
 
